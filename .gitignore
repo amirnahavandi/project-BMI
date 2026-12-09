@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Logs and temp
+logs/*
+!logs/.gitkeep
+*.tmp
+.pytest_cache/
+
+# Heavy non-runtime folders (keep repo lightweight for fast Streamlit Cloud deploy)
+presentation/
+reports/
+notebooks/
+
+# Large raw downloaded datasets (keep manifest and sample datasets)
+datasets/raw/ecg/*
+!datasets/raw/ecg/.gitkeep
+datasets/raw/eeg/*
+!datasets/raw/eeg/.gitkeep
+datasets/raw/emg/*
+!datasets/raw/emg/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,110 @@
+{
+  "manifest_version": "1.0.0",
+  "project": "BioSignal Intelligence (Project BMI)",
+  "datasets": [
+    {
+      "id": "mitdb_ecg",
+      "signal_type": "ECG",
+      "name": "MIT-BIH Arrhythmia Database",
+      "name_fa": "پایگاه داده آریتمی قلبی MIT-BIH",
+      "source_url": "https://physionet.org/content/mitdb/1.0.0/",
+      "download_base_url": "https://physionet.org/files/mitdb/1.0.0/",
+      "sample_records": ["100", "101", "103", "105", "118", "200"],
+      "file_formats": [".dat", ".hea", ".atr"],
+      "sampling_frequency_hz": 360,
+      "num_channels": 2,
+      "channel_names": ["MLII", "V5"],
+      "labels": {
+        "N": "Normal beat (ضربان طبیعی)",
+        "L": "Left bundle branch block (بلوک شاخه‌ای چپ)",
+        "R": "Right bundle branch block (بلوک شاخه‌ای راست)",
+        "A": "Atrial premature beat (ضربان زودرس دهلیزی)",
+        "V": "Premature ventricular contraction (انقباض زودرس بطنی)",
+        "F": "Fusion of ventricular and normal beat (ضربان ترکیبی)",
+        "/": "Paced beat (ضربان ضربان‌ساز)"
+      },
+      "license": "Open Data Commons Attribution License v1.0 (ODC-By)",
+      "local_directory": "datasets/raw/ecg",
+      "auto_download_supported": true,
+      "notes_fa": "رکوردهای استاندارد WFDB شامل فایل‌های سه‌گانه .hea (سربرگ)، .dat (داده خام) و .atr (برچسب ضربان‌ها) هستند. حداقل هر سه فایل هم‌نام یک رکورد باید کنار هم قرار گیرند."
+    },
+    {
+      "id": "chbmit_eeg",
+      "signal_type": "EEG",
+      "name": "CHB-MIT Scalp EEG Database",
+      "name_fa": "پایگاه داده نوار مغزی پوستی CHB-MIT",
+      "source_url": "https://physionet.org/content/chbmit/1.0.0/",
+      "download_base_url": "https://physionet.org/files/chbmit/1.0.0/",
+      "sample_records": ["chb01/chb01_03.edf", "chb01/chb01_03.edf.seizures", "chb01/chb01-summary.txt"],
+      "file_formats": [".edf", ".seizures", ".txt"],
+      "sampling_frequency_hz": 256,
+      "num_channels": 23,
+      "channel_names": [
+        "FP1-F7", "F7-T7", "T7-P7", "P7-O1",
+        "FP1-F3", "F3-C3", "C3-P3", "P3-O1",
+        "FP2-F4", "F4-C4", "C4-P4", "P4-O2",
+        "FP2-F8", "F8-T8", "T8-P8", "P8-O2",
+        "FZ-CZ", "CZ-PZ"
+      ],
+      "labels": {
+        "Non-Seizure": "بخش غیرتشنجی / پایه (Interictal / Baseline)",
+        "Seizure": "بخش دارای رویداد تشنجی ثبت‌شده در فایل خلاصه یا .seizures"
+      },
+      "license": "Open Data Commons Attribution License v1.0 (ODC-By)",
+      "local_directory": "datasets/raw/eeg",
+      "auto_download_supported": true,
+      "notes_fa": "فایل‌های استاندارد EDF همراه با فایل خلاصه متنی (summary.txt) یا فایل باینری .seizures حاوی زمان شروع و پایان رویدادها هستند. نرخ نمونه‌برداری استاندارد ۲۵۶ هرتز است."
+    },
+    {
+      "id": "uci_emg_gestures",
+      "signal_type": "EMG",
+      "name": "UCI EMG Data for Gestures",
+      "name_fa": "دیتاست حرکات دست EMG مخزن UCI",
+      "source_url": "https://archive.ics.uci.edu/dataset/481/emg+data+for+gestures",
+      "download_base_url": "https://archive.ics.uci.edu/static/public/481/emg+data+for+gestures.zip",
+      "sample_records": [],
+      "file_formats": [".txt", ".csv"],
+      "sampling_frequency_hz": 200,
+      "num_channels": 8,
+      "channel_names": [
+        "channel1", "channel2", "channel3", "channel4",
+        "channel5", "channel6", "channel7", "channel8"
+      ],
+      "labels": {
+        "0": "Unmarked data (داده بدون برچسب)",
+        "1": "Hand at rest (دست در حالت استراحت)",
+        "2": "Hand clenched in a fist (مشت کردن دست)",
+        "3": "Wrist flexion (خم شدن مچ)",
+        "4": "Wrist extension (باز شدن مچ)",
+        "5": "Radial deviations (انحراف رادیال مچ)",
+        "6": "Ulnar deviations (انحراف اولنار مچ)",
+        "7": "Extended palm (کف دست باز)"
+      },
+      "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+      "local_directory": "datasets/raw/emg",
+      "auto_download_supported": true,
+      "notes_fa": "ثبت‌شده با دستبند ۸ کاناله MYO روی ساعد ۳۶ آزمودنی. هر فایل متنی شامل ستون‌های time (میلی‌ثانیه)، channel1 تا channel8 و class (برچسب حرکت ۰ تا ۷) با جداکننده Tab است."
+    },
+    {
+      "id": "uci_emg_physical_action",
+      "signal_type": "EMG",
+      "name": "UCI EMG Physical Action Data Set",
+      "name_fa": "دیتاست فعالیت‌های فیزیکی EMG مخزن UCI",
+      "source_url": "https://archive.ics.uci.edu/dataset/202/emg+physical+action+data+set",
+      "download_base_url": "https://archive.ics.uci.edu/static/public/202/emg+physical+action+data+set.zip",
+      "sample_records": [],
+      "file_formats": [".txt", ".csv"],
+      "sampling_frequency_hz": 1000,
+      "num_channels": 8,
+      "channel_names": ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"],
+      "labels": {
+        "Normal": "فعالیت فیزیکی عادی (۱۰ حرکت عادی)",
+        "Aggressive": "فعالیت فیزیکی تهاجمی/پرتنش (۱۰ حرکت تهاجمی)"
+      },
+      "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+      "local_directory": "datasets/raw/emg",
+      "auto_download_supported": true,
+      "notes_fa": "شامل ۸ کانال الکترود سطحی Delsys بر روی عضلات بازو و پا برای ۴ آزمودنی در ۲۰ فعالیت (۱۰ عادی و ۱۰ تهاجمی)، هر فایل حدود ۱۰۰۰۰ نمونه در فرمت متنی بدون سربرگ."
+    }
+  ]
+}
