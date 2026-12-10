@@ -200,18 +200,19 @@ def render_settings_about_page() -> None:
         li = html.escape(profile["linkedin_url"].strip())
         extra_links.append(f"<li><b>لینکدین:</b> <a href='{li}' target='_blank' style='color:#1D4ED8;'>{li}</a></li>")
 
+    items_html = [
+        f"<li><b>نام و نام خانوادگی:</b> {name_esc}</li>",
+        f"<li><b>سمت / عنوان:</b> {role_esc}</li>",
+        f"<li><b>دانشگاه / درس:</b> {uni_esc} — {course_esc}</li>",
+        f"<li><b>حساب گیت‌هاب (GitHub):</b> <span class='ltr-num'>{gh_html}</span></li>",
+        *extra_links,
+    ]
+    if notes_esc:
+        items_html.append(f"<li><b>توضیحات:</b> {notes_esc}</li>")
+
     render_info_panel(
         "👨‍💻 معرفی توسعه‌دهنده و ارتباطات پروژه",
-        f"""
-        <ul>
-            <li><b>نام و نام خانوادگی:</b> {name_esc}</li>
-            <li><b>سمت / عنوان:</b> {role_esc}</li>
-            <li><b>دانشگاه / درس:</b> {uni_esc} — {course_esc}</li>
-            <li><b>حساب گیت‌هاب (GitHub):</b> <span class='ltr-num'>{gh_html}</span></li>
-            {''.join(extra_links)}
-            {f'<li><b>توضیحات:</b> {notes_esc}</li>' if notes_esc else ''}
-        </ul>
-        """,
+        f"<ul style='margin:0; padding-right:1.2rem;'>{''.join(items_html)}</ul>",
     )
 
     with st.expander("✏️ ویرایش نام، مشخصات و لینک گیت‌هاب", expanded=False):
