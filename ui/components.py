@@ -49,15 +49,14 @@ def render_kpi_row(cards: List[Dict[str, str]]) -> None:
 
 def render_info_panel(title_fa: str, body_html: str) -> None:
     """نمایش پنل اطلاعاتی با استایل ثابت."""
-    st.markdown(
-        f"""
-        <div class="bmi-panel">
-            <div class="bmi-panel-title">{title_fa}</div>
-            <div>{body_html}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    compact_body = "\n".join(line.lstrip() for line in body_html.splitlines() if line.strip())
+    html_str = (
+        f'<div class="bmi-panel">'
+        f'<div class="bmi-panel-title">{title_fa}</div>'
+        f'<div>{compact_body}</div>'
+        f'</div>'
     )
+    st.markdown(html_str, unsafe_allow_html=True)
 
 
 def render_disclaimer(text_fa: str) -> None:
