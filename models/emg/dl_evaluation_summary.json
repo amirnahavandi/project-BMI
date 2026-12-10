@@ -37,8 +37,8 @@
     "3",
     "4"
   ],
-  "train_time_sec": 0.4817,
-  "inference_time_ms_per_sample": 0.125,
+  "train_time_sec": 0.4847,
+  "inference_time_ms_per_sample": 0.3615,
   "model_key": "cnn_1d",
   "model_name_fa": "شبکه عصبی کانولوشنی یک‌بعدی (1D-CNN PyTorch)",
   "split_strategy": "Group-Wise Split (ضد نشت زمانی/آزمودنی)",

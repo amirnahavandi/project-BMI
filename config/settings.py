@@ -1,6 +1,8 @@
 """تنظیمات اصلی و مسیرهای پلتفرم BioSignal Intelligence."""
 
+import json
 from pathlib import Path
+from typing import Dict
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -74,3 +76,40 @@ FONT_FILES = {
     "medium": FONTS_DIR / "Vazirmatn-Medium.ttf",
     "light": FONTS_DIR / "Vazirmatn-Light.ttf",
 }
+
+AUTHOR_PROFILE_PATH = CONFIG_DIR / "author_profile.json"
+
+DEFAULT_AUTHOR_PROFILE: Dict[str, str] = {
+    "author_name": "Amir Nahavandi",
+    "role_fa": "دانشجو / پژوهشگر مهندسی پزشکی",
+    "university": "نام دانشگاه / دانشکده",
+    "course": "پردازش سیگنال‌های زیست‌پزشکی",
+    "github_url": "https://github.com/amirnahavandi",
+    "repo_url": "https://github.com/amirnahavandi/project-BMI",
+    "email": "",
+    "linkedin_url": "",
+    "notes_fa": "طراحی و توسعه پلتفرم BioSignal Intelligence (پروژه BMI)",
+}
+
+
+def load_author_profile() -> Dict[str, str]:
+    """خواندن مشخصات توسعه‌دهنده و لینک گیت‌هاب از config/author_profile.json."""
+    profile = dict(DEFAULT_AUTHOR_PROFILE)
+    if AUTHOR_PROFILE_PATH.exists():
+        try:
+            data = json.loads(AUTHOR_PROFILE_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                for k in profile:
+                    if k in data and data[k] is not None:
+                        profile[k] = str(data[k])
+        except Exception:
+            pass
+    return profile
+
+
+def save_author_profile(profile: Dict[str, str]) -> Path:
+    """ذخیره مشخصات توسعه‌دهنده و لینک گیت‌هاب در config/author_profile.json."""
+    clean = {k: str(profile.get(k, DEFAULT_AUTHOR_PROFILE[k])).strip() for k in DEFAULT_AUTHOR_PROFILE}
+    AUTHOR_PROFILE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    AUTHOR_PROFILE_PATH.write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
+    return AUTHOR_PROFILE_PATH

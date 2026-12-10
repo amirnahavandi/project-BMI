@@ -1,0 +1,25 @@
+name: Sync Project BMI to Hugging Face Space
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync-to-huggingface:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Push to Hugging Face Space
+        if: ${{ secrets.HF_TOKEN != '' && vars.HF_SPACE_REPO != '' }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_REPO: ${{ vars.HF_SPACE_REPO }}
+        run: |
+          git push --force https://amirnahavandi:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE_REPO} main:main

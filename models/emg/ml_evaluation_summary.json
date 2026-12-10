@@ -38,8 +38,8 @@
       "3",
       "4"
     ],
-    "train_time_sec": 0.1853,
-    "inference_time_ms_per_sample": 0.573,
+    "train_time_sec": 0.1534,
+    "inference_time_ms_per_sample": 0.3035,
     "model_key": "random_forest",
     "model_name_fa": "جنگل تصادفی (Random Forest)",
     "split_strategy": "Group-Wise Split (ضد نشت زمانی/آزمودنی)",
@@ -87,7 +87,7 @@
       "4"
     ],
     "train_time_sec": 0.0281,
-    "inference_time_ms_per_sample": 0.1142,
+    "inference_time_ms_per_sample": 0.0935,
     "model_key": "svm",
     "model_name_fa": "ماشین بردار پشتیبان (SVM - RBF)",
     "split_strategy": "Group-Wise Split (ضد نشت زمانی/آزمودنی)",
@@ -134,8 +134,8 @@
       "3",
       "4"
     ],
-    "train_time_sec": 0.349,
-    "inference_time_ms_per_sample": 0.0884,
+    "train_time_sec": 0.2997,
+    "inference_time_ms_per_sample": 0.0667,
     "model_key": "gradient_boosting",
     "model_name_fa": "تقویت گرادیان (Gradient Boosting)",
     "split_strategy": "Group-Wise Split (ضد نشت زمانی/آزمودنی)",

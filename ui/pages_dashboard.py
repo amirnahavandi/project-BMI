@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import platform
 import sys
 
@@ -18,6 +19,8 @@ from config.settings import (
     RAW_ECG_DIR,
     RAW_EEG_DIR,
     RAW_EMG_DIR,
+    load_author_profile,
+    save_author_profile,
 )
 from config.signal_config import MODALITY_SPECS
 from core.analysis_engine import get_models_status_summary, load_analysis_history
@@ -170,12 +173,73 @@ def render_dashboard_page() -> None:
 
 
 def render_settings_about_page() -> None:
-    """صفحه تنظیمات، مشخصات محیط اجرایی و درباره پروژه."""
+    """صفحه تنظیمات، معرفی توسعه‌دهنده، مشخصات محیط اجرایی و درباره پروژه."""
     render_page_header(
         "تنظیمات و درباره پروژه",
-        "مشخصات فنی محیط ویندوز، استانداردهای پردازش سیگنال و راهنمای اجرا",
+        "معرفی سازنده، لینک گیت‌هاب، مشخصات فنی محیط و استانداردهای پردازش سیگنال",
         badge="Project BMI",
     )
+
+    profile = load_author_profile()
+    name_esc = html.escape(profile["author_name"] or "-")
+    role_esc = html.escape(profile["role_fa"] or "-")
+    uni_esc = html.escape(profile["university"] or "-")
+    course_esc = html.escape(profile["course"] or "-")
+    notes_esc = html.escape(profile["notes_fa"] or "")
+    gh_url = profile["github_url"].strip()
+    gh_html = (
+        f'<a href="{html.escape(gh_url)}" target="_blank" style="color:#1D4ED8; font-weight:600;">{html.escape(gh_url)}</a>'
+        if gh_url.startswith(("http://", "https://"))
+        else html.escape(gh_url or "-")
+    )
+    extra_links = []
+    if profile.get("email"):
+        em = html.escape(profile["email"].strip())
+        extra_links.append(f"<li><b>ایمیل:</b> <a href='mailto:{em}' style='color:#1D4ED8;'>{em}</a></li>")
+    if profile.get("linkedin_url") and profile["linkedin_url"].strip().startswith(("http://", "https://")):
+        li = html.escape(profile["linkedin_url"].strip())
+        extra_links.append(f"<li><b>لینکدین:</b> <a href='{li}' target='_blank' style='color:#1D4ED8;'>{li}</a></li>")
+
+    render_info_panel(
+        "👨‍💻 معرفی توسعه‌دهنده و ارتباطات پروژه",
+        f"""
+        <ul>
+            <li><b>نام و نام خانوادگی:</b> {name_esc}</li>
+            <li><b>سمت / عنوان:</b> {role_esc}</li>
+            <li><b>دانشگاه / درس:</b> {uni_esc} — {course_esc}</li>
+            <li><b>حساب گیت‌هاب (GitHub):</b> <span class='ltr-num'>{gh_html}</span></li>
+            {''.join(extra_links)}
+            {f'<li><b>توضیحات:</b> {notes_esc}</li>' if notes_esc else ''}
+        </ul>
+        """,
+    )
+
+    with st.expander("✏️ ویرایش نام، مشخصات و لینک گیت‌هاب", expanded=False):
+        with st.form("author_profile_form"):
+            fc1, fc2 = st.columns(2)
+            in_name = fc1.text_input("نام و نام خانوادگی", value=profile["author_name"])
+            in_role = fc2.text_input("عنوان / نقش", value=profile["role_fa"])
+            in_uni = fc1.text_input("نام دانشگاه / دانشکده", value=profile["university"])
+            in_course = fc2.text_input("نام درس / پروژه", value=profile["course"])
+            in_gh = fc1.text_input("لینک اکانت گیت‌هاب (GitHub URL)", value=profile["github_url"], placeholder="https://github.com/username")
+            in_email = fc2.text_input("ایمیل (اختیاری)", value=profile["email"], placeholder="you@example.com")
+            in_li = fc1.text_input("لینک لینکدین (اختیاری)", value=profile["linkedin_url"], placeholder="https://linkedin.com/in/username")
+            in_notes = fc2.text_input("توضیح کوتاه", value=profile["notes_fa"])
+            if st.form_submit_button("💾 ذخیره مشخصات توسعه‌دهنده", type="primary", width="stretch"):
+                save_author_profile(
+                    {
+                        "author_name": in_name,
+                        "role_fa": in_role,
+                        "university": in_uni,
+                        "course": in_course,
+                        "github_url": in_gh,
+                        "email": in_email,
+                        "linkedin_url": in_li,
+                        "notes_fa": in_notes,
+                    }
+                )
+                st.success("مشخصات با موفقیت ذخیره شد!")
+                st.rerun()
 
     c1, c2 = st.columns(2)
     with c1:

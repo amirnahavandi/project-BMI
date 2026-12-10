@@ -11,7 +11,12 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from config.settings import FONT_FILES, NAVIGATION_ITEMS
+from config.settings import (
+    FONT_FILES,
+    NAVIGATION_ITEMS,
+    load_author_profile,
+    save_author_profile,
+)
 from core.analysis_engine import run_full_11_stage_pipeline
 from core.dataset_manager import ensure_sample_datasets, scan_datasets
 from core.signal_loader import load_signal_file
@@ -40,6 +45,20 @@ def test_11_stage_pipeline_and_pdf_report(tmp_path: Path) -> None:
     raw_bytes = pdf_path.read_bytes()
     assert raw_bytes.startswith(b"%PDF-")
     assert len(raw_bytes) > 50_000
+
+
+def test_author_profile_roundtrip() -> None:
+    orig = load_author_profile()
+    try:
+        updated = dict(orig)
+        updated["author_name"] = "تست نام توسعه‌دهنده"
+        updated["github_url"] = "https://github.com/test-bmi-user"
+        save_author_profile(updated)
+        loaded = load_author_profile()
+        assert loaded["author_name"] == "تست نام توسعه‌دهنده"
+        assert loaded["github_url"] == "https://github.com/test-bmi-user"
+    finally:
+        save_author_profile(orig)
 
 
 def test_streamlit_app_startup_and_navigation() -> None:

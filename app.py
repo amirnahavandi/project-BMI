@@ -69,7 +69,7 @@ _ensure_dependencies_or_exit()
 
 import streamlit as st
 
-from config.settings import APP_SUBTITLE, APP_TITLE, APP_VERSION, NAVIGATION_ITEMS
+from config.settings import APP_SUBTITLE, APP_TITLE, APP_VERSION, NAVIGATION_ITEMS, load_author_profile
 from core.dataset_manager import ensure_sample_datasets
 from ui.pages_analysis import (
     render_ecg_page,
@@ -128,11 +128,25 @@ def main() -> None:
                 st.session_state["current_page"] = item["id"]
                 st.rerun()
 
+        import html as _html
+
+        profile = load_author_profile()
+        author_disp = _html.escape(profile.get("author_name", ""))
+        gh_raw = profile.get("github_url", "").strip()
+        gh_link = (
+            f'<div style="margin-top:0.35rem;"><a href="{_html.escape(gh_raw)}" target="_blank" '
+            f'style="color:#7DD3FC; text-decoration:none; font-weight:600;">🔗 GitHub</a></div>'
+            if gh_raw.startswith(("http://", "https://"))
+            else ""
+        )
+
         st.markdown(
             f"""
             <div style="margin-top: 1.4rem; padding-top: 0.8rem; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.75rem; color: #CBD5E1;">
                 نسخه {APP_VERSION} • پلتفرم پژوهشی مهندسی پزشکی<br/>
-                فونت محلی Vazirmatn • چیدمان RTL
+                فونت محلی Vazirmatn • چیدمان RTL<br/>
+                <span style="color:#E0F2FE; font-weight:600;">توسعه‌دهنده: {author_disp}</span>
+                {gh_link}
             </div>
             """,
             unsafe_allow_html=True,
@@ -153,6 +167,29 @@ def main() -> None:
 
     handler = page_handlers.get(st.session_state["current_page"], render_dashboard_page)
     handler()
+
+    import html as _html
+
+    profile = load_author_profile()
+    author_name = _html.escape(profile.get("author_name", "Amir Nahavandi"))
+    gh_url = profile.get("github_url", "https://github.com/amirnahavandi").strip()
+    gh_domain = gh_url.replace("https://", "").replace("http://", "").rstrip("/")
+    gh_badge = (
+        f'<a href="{_html.escape(gh_url)}" target="_blank" '
+        f'style="color:#1D4ED8; font-weight:700; text-decoration:none; direction:ltr; unicode-bidi:isolate;">'
+        f'{_html.escape(gh_domain)}</a>'
+        if gh_url.startswith(("http://", "https://"))
+        else _html.escape(gh_domain)
+    )
+    st.markdown(
+        f"""
+        <div style="margin-top: 2.2rem; padding: 0.85rem 1.2rem; border-top: 1px solid #DCE4F0;
+                    background: #F4F7FB; border-radius: 10px; text-align: center; font-size: 0.84rem; color: #334155;">
+            دیزاین و توسعه یافته توسط <b>{author_name}</b> &nbsp;|&nbsp; گیت‌هاب: {gh_badge}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 if __name__ == "__main__":
